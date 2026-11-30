@@ -1,0 +1,99 @@
+{
+  "author": "Caliperman",
+  "keywords": [
+    "pebble-app"
+  ],
+  "name": "relax-watchface",
+  "pebble": {
+    "capabilities": [
+      "configurable",
+      "health"
+    ],
+    "displayName": "Rolex: Relax",
+    "enableMultiJS": true,
+    "messageKeys": [
+      "show_second",
+      "color_scheme",
+      "logo_style",
+      "show_slogan",
+      "slogan_text"
+    ],
+    "resources": {
+      "media": [
+        {
+          "file": "fonts/slogan.ttf",
+          "name": "FONT_SLOGAN_20",
+          "pixelHeight": 20,
+          "type": "font"
+        },
+        {
+          "file": "fonts/slogan.ttf",
+          "name": "FONT_RELAX_16",
+          "pixelHeight": 16,
+          "type": "font"
+        },
+        {
+          "file": "images/crown.png",
+          "name": "IMAGE_CROWN",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-gold.png",
+          "name": "IMAGE_CROWN_GOLD",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-red.png",
+          "name": "IMAGE_CROWN_RED",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-green.png",
+          "name": "IMAGE_CROWN_GREEN",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-blue-full.png",
+          "name": "IMAGE_CROWN_BLUE_FULL",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-gold-full.png",
+          "name": "IMAGE_CROWN_GOLD_FULL",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-red-full.png",
+          "name": "IMAGE_CROWN_RED_FULL",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-green-full.png",
+          "name": "IMAGE_CROWN_GREEN_FULL",
+          "type": "png"
+        }
+      ]
+    },
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Internet"
+      }
+    ],
+    "uuid": "ba1ac69a-6f61-4294-a85c-8761a51f41e0",
+    "watchapp": {
+      "watchface": true
+    }
+  },
+  "private": true,
+  "version": "1.0.0"
+}
