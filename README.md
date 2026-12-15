@@ -35,7 +35,7 @@ Rolex makes watches for people who climb mountains and dive into oceans. Relax i
 - **4 color schemes** — Blue, Gold, Red, Green. One scheme recolors the crown, ROLEX, RELAX, slogan, hand inlay and second hand together. / 4 种配色——蓝、金、红、绿，一套配色同时改皇冠、ROLEX、RELAX、标语、指针嵌条和秒针。
 - **Custom slogan** — default "Life is a fucking movie". Type your own in settings; English or Chinese. Chinese slogans need the Pebble Chinese language pack installed on the watch. Don't want a slogan at all? Just type a single space in the slogan field and save — the slogan disappears. / 自定义标语——默认 "Life is a fucking movie"，设置里可以改自己的；英文或中文都行，中文需要手表装了中文语言包。不想要标语？在标语栏里打一个空格保存就行，标语就没了。
 - **Slogan show/hide, second-hand show/hide** — toggles in settings. / 标语显示/隐藏、秒针显示/隐藏，设置里开关。
-- **7 platforms** — aplite, basalt, chalk, diorite, emery, flint, gabbro. / 支持全部 7 个平台。
+- **Pebble Time 2 & Pebble Round 2 only** (emery + gabbro) since v1.1.0. Other Pebble models are no longer supported. / 自 v1.1.0 起**只支持 Pebble Time 2 和 Pebble Round 2**（emery + gabbro），其他表款不再支持。
 
 ---
 
@@ -57,7 +57,6 @@ Build with the Pebble SDK (`pebble build`) or install the `.pbw` from the Releas
 
 ## Notes / 注意
 
-- **aplite**: the inbox is only 124 bytes — a very long custom slogan may be dropped on the original Pebble. The other 6 platforms are unaffected. / aplite（初代 Pebble）收件箱只有 124 字节，标语写太长可能收不到，其他 6 个平台没事。
 - **Chinese slogans** need the community Chinese language pack on the watch; the built-in Pebble fonts have no Chinese glyphs. / 中文标语需要手表装社区中文语言包，固件自带字体没有中文字。
 - **Gold on real screens**: the Pebble 64-color palette is what it is — colors look different on the real watch than in the emulator. / 真机上的颜色和模拟器里看到的不一样，这是 Pebble 64 色调色板的限制。
 - Not affiliated with Rolex. Obviously. / 和劳力士没有任何关系，显然。

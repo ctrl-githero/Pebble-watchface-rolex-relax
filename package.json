@@ -33,6 +33,12 @@
           "type": "font"
         },
         {
+          "file": "fonts/slogan.ttf",
+          "name": "FONT_RELAX_18",
+          "pixelHeight": 18,
+          "type": "font"
+        },
+        {
           "file": "images/crown.png",
           "name": "IMAGE_CROWN",
           "type": "png"
@@ -71,17 +77,52 @@
           "file": "images/crown-green-full.png",
           "name": "IMAGE_CROWN_GREEN_FULL",
           "type": "png"
+        },
+        {
+          "file": "images/crown-sm.png",
+          "name": "IMAGE_CROWN_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-gold-sm.png",
+          "name": "IMAGE_CROWN_GOLD_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-red-sm.png",
+          "name": "IMAGE_CROWN_RED_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-green-sm.png",
+          "name": "IMAGE_CROWN_GREEN_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-blue-full-sm.png",
+          "name": "IMAGE_CROWN_BLUE_FULL_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-gold-full-sm.png",
+          "name": "IMAGE_CROWN_GOLD_FULL_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-red-full-sm.png",
+          "name": "IMAGE_CROWN_RED_FULL_SM",
+          "type": "png"
+        },
+        {
+          "file": "images/crown-green-full-sm.png",
+          "name": "IMAGE_CROWN_GREEN_FULL_SM",
+          "type": "png"
         }
       ]
     },
     "sdkVersion": "3",
     "targetPlatforms": [
-      "aplite",
-      "basalt",
-      "chalk",
-      "diorite",
       "emery",
-      "flint",
       "gabbro"
     ],
     "usesPermissions": [
@@ -95,5 +136,5 @@
     }
   },
   "private": true,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

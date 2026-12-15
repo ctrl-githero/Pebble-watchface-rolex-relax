@@ -26,13 +26,11 @@
  *     圆角与表盘边线用同一个半径值。
  *   - 天气功能彻底拿掉：代码 + 设置开关 + 显示全部去掉（按 91 Dub
  *     的拆除清单）；capabilities 去掉 "location"，改加 "health"。
- *   - 正式版底部读数由血糖换成心率：底部正中、标语正下方（原来
- *     血糖行的位置和高度），红心 + 数字一行居中。心率取手表本地
+ *   - 正式版底部读数改为心率：底部正中、标语正下方，红心 + 数字
+ *     一行居中。心率取手表本地
  *     缓存值（health_service_peek_current_value，每分钟刷新），
- *     不需要 JS、不需要 AppMessage、不需要 Nightscout。无读数时
+ *     不需要 JS、不需要 AppMessage。无读数时
  *     显示占位 72（模拟器校对用）。6 点钟时刻标记省略。
- *     血糖的 Nightscout 获取代码（JS）和设置项（地址/token）保留，
- *     C 端仍接收血糖数据（为以后加回来留着），只是不显示。
  *   - 标语居中已核实：v12 截图实测标语包围盒中心 x=100.5，屏幕
  *     中心 x=100，居中（0.5px 为字形取整误差），v13 不改位置。
  *
@@ -40,7 +38,7 @@
  *   - 心率去爱心：底部读数纯文字 "95 BPM"，居中；模拟器占位 95。
  *   - 皇冠断口更深、悬空碎片更歪（约 40°，比用户手绘更歪）。
  *   - 6 点刻度恢复：方屏缩短版（落在 BPM 行下方），圆屏无空间省略。
- *   - 血糖彻底拿掉：NS 设置项、JS 拉取、C 端残留全部删除。
+ *   - 冗余的外部数据功能彻底拿掉：设置项、JS 拉取、C 端残留全部删除。
  *     新增秒针显示开关（默认开），关掉时不画秒针且 tick 改按分钟。
  *   - 皇冠 + ROLEX + RELAX 整体上移 3px；RELAX 再小一号（16px）。
  *   - 星期左移 8px；日期窗与星期关于表盘中轴对称。
@@ -141,6 +139,23 @@ static GColor scheme_color(int scheme) {
  * 完整版：crown-blue-full / crown-gold-full / crown-red-full /
  * crown-green-full。 */
 static uint32_t scheme_crown_resource(int scheme, int style) {
+#ifdef PBL_ROUND
+  /* v1.1 PR2: crown scaled -2% (39x30 pre-scaled bitmaps) */
+  if (style == LOGO_STYLE_COMPLETE) {
+    switch (scheme) {
+      case COLOR_SCHEME_GOLD: return RESOURCE_ID_IMAGE_CROWN_GOLD_FULL_SM;
+      case COLOR_SCHEME_RED: return RESOURCE_ID_IMAGE_CROWN_RED_FULL_SM;
+      case COLOR_SCHEME_GREEN: return RESOURCE_ID_IMAGE_CROWN_GREEN_FULL_SM;
+      default: return RESOURCE_ID_IMAGE_CROWN_BLUE_FULL_SM;
+    }
+  }
+  switch (scheme) {
+    case COLOR_SCHEME_GOLD: return RESOURCE_ID_IMAGE_CROWN_GOLD_SM;
+    case COLOR_SCHEME_RED: return RESOURCE_ID_IMAGE_CROWN_RED_SM;
+    case COLOR_SCHEME_GREEN: return RESOURCE_ID_IMAGE_CROWN_GREEN_SM;
+    default: return RESOURCE_ID_IMAGE_CROWN_SM;
+  }
+#else
   if (style == LOGO_STYLE_COMPLETE) {
     switch (scheme) {
       case COLOR_SCHEME_GOLD: return RESOURCE_ID_IMAGE_CROWN_GOLD_FULL;
@@ -155,6 +170,7 @@ static uint32_t scheme_crown_resource(int scheme, int style) {
     case COLOR_SCHEME_GREEN: return RESOURCE_ID_IMAGE_CROWN_GREEN;
     default: return RESOURCE_ID_IMAGE_CROWN;
   }
+#endif
 }
 
 static Window *s_main_window;
@@ -431,7 +447,7 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
   GColor accent = scheme_color(s_settings.color_scheme);
 
   /* 底部读数（心率）纵坐标：标语下方、底部框线上方
-   * （原来血糖行的位置和高度，Time 2 上约 y=205）。只在有心率
+   * （Time 2 上约 y=205）。只在有心率
    * 传感器的平台上算（aplite 没有 PBL_HEALTH，不显示心率）。 */
 #ifdef PBL_HEALTH
   int inner_bottom = is_round ? (center.y + R - 7)
@@ -537,7 +553,11 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
   };
   draw_text_centered(ctx, WEEKDAYS[s_now.tm_wday],
                      fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
-                     center.x - R * 52 / 100 - 18, center.y, 44, 20, GColorBlack);
+                     center.x - R * 52 / 100 - 18
+#ifdef PBL_ROUND
+                     + 5  /* v1.1 PR2: weekday right 5px (Jay 2026-12-15) */
+#endif
+                     , center.y, 44, 20, GColorBlack);
 
   /* 皇冠：折断角图片（已预先缩放到 40×31 显示尺寸；按配色方案
    * 预生成 4 张：crown.png（蓝）/ crown-gold.png / crown-red.png /
@@ -569,7 +589,7 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
     GSize cs = gbitmap_get_bounds(s_crown_bitmap).size;
     int cw = cs.w;  /* v16/v18：位图实际宽 40（左右对称扩图） */
     int ch = cs.h;  /* v16/v18：位图实际高 31 */
-    GRect crown_rect = GRect(center.x - 20,
+    GRect crown_rect = GRect(center.x - (cw == 39 ? 19 : 20),
                              center.y - R * 40 / 100 - ch - up + 4 + logo_dy,
                              cw, ch);
     graphics_draw_bitmap_in_rect(ctx, s_crown_bitmap, crown_rect);
@@ -578,7 +598,12 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
    * 两者彻底分开；RELAX 改 Caveat 手写体（与标语同字体），v14 字号 16
    * （比 ROLEX 小一号）。ROLEX / RELAX 颜色跟配色方案。 */
   int rolex_y = center.y - R * 30 / 100 - up + 2 + logo_dy;
-  draw_text_centered(ctx, "ROLEX", fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
+  draw_text_centered(ctx, "ROLEX",
+#ifdef PBL_ROUND
+                     fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),  /* v1.1 PR2: one size down */
+#else
+                     fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
+#endif
                      center.x, rolex_y, 80, 20, accent);
   /* 手写划线：两道微斜的线划掉 ROLEX（参考图里的恶搞划线） */
   graphics_context_set_stroke_color(ctx, GColorBlack);
@@ -639,10 +664,9 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
                      GColorBlack);
 
   /* ---- 底部读数：心率（正式版）。v14 去爱心：纯文字 "95 BPM"
-   * 一行居中，放在标语正下方、底部框线上方（原来血糖行的位置和
-   * 高度，Time 2 上约 y=205）。心率取手表本地缓存值
+   * 一行居中，放在标语正下方、底部框线上方（Time 2 上约 y=205）。心率取手表本地缓存值
    * （health_service_peek_current_value），每分钟刷新一次；
-   * 不需要 JS、不需要 AppMessage、不需要 Nightscout。无读数时
+   * 不需要 JS、不需要 AppMessage。无读数时
    * 显示占位 "95 BPM"（模拟器校对位置用；真机几乎总有缓存值）。
    * 没有心率传感器的平台（aplite）不显示。
    * v15：圆屏（chalk、gabbro）没有心率传感器，BPM 隐藏——
@@ -687,7 +711,7 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
 /* ---------------- 心率（表内缓存值） ---------------- */
 
 /* 直接抄 91 Dub 的 read_health()：手表端本地取数，不需要 JS、
- * 不需要 AppMessage、不需要 Nightscout。 */
+ * 不需要 AppMessage。 */
 static void refresh_heart_rate(void) {
 #ifdef PBL_HEALTH
   HealthValue v = health_service_peek_current_value(HealthMetricHeartRateBPM);
@@ -857,7 +881,12 @@ static void init(void) {
   s_slogan_font =
       fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_SLOGAN_20));
   s_relax_font =
-      fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_RELAX_16));
+      fonts_load_custom_font(resource_get_handle(
+#ifdef PBL_ROUND
+      RESOURCE_ID_FONT_RELAX_18));  /* v1.1 PR2: RELAX slightly larger */
+#else
+      RESOURCE_ID_FONT_RELAX_16));
+#endif
   s_crown_bitmap = gbitmap_create_with_resource(
       scheme_crown_resource(s_settings.color_scheme, s_settings.logo_style));
 
