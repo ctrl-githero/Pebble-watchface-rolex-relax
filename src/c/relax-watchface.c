@@ -138,6 +138,8 @@ static GColor scheme_color(int scheme) {
  * 破碎款：crown.png（蓝，默认）/ crown-gold / crown-red / crown-green；
  * 完整版：crown-blue-full / crown-gold-full / crown-red-full /
  * crown-green-full。 */
+
+
 static uint32_t scheme_crown_resource(int scheme, int style) {
 #ifdef PBL_ROUND
   /* v1.1 PR2: crown scaled -2% (39x30 pre-scaled bitmaps) */
