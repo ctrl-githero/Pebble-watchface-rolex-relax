@@ -61,25 +61,45 @@ function customClay() {
       var bp = splitLang(buttons[b].value || buttons[b].textContent || '');
       if (bp) entries.push({el: buttons[b], zh: bp[0], en: bp[1]});
     }
-    /* segmented EN | 中文 control, top corner */
+    /* Segmented EN | 中文 control, in-flow at the top right (v1.2.1).
+     * Clay's generic button style sets min-width:12rem, margin and
+     * padding, which stretched each half to 12rem and overflowed the
+     * page (foldable + regular phones). Every property Clay sets is
+     * overridden inline here; the bar sizes to its content, never
+     * wider than the page, and sits in normal flow above the heading
+     * so it cannot overlap the title or the first setting. */
+    var wrap = document.createElement('div');
+    wrap.setAttribute('style',
+        'display:flex;justify-content:flex-end;box-sizing:border-box;' +
+        'width:100%;max-width:100%;padding:10px 0 8px;margin:0');
     var bar = document.createElement('div');
     bar.setAttribute('style',
-        'position:fixed;top:10px;right:10px;z-index:9999;' +
-        'display:flex;border:1px solid #888;border-radius:16px;' +
-        'overflow:hidden;font-size:14px;background:#fff');
+        'display:flex;flex:0 1 auto;box-sizing:border-box;' +
+        'width:auto;max-width:100%;margin:0;padding:0;' +
+        'border:1px solid #888;border-radius:16px;' +
+        'overflow:hidden;font-size:14px;line-height:1;background:#fff');
     function makeBtn(label, lang) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = label;
       btn.setAttribute('style',
-          'border:0;padding:6px 14px;background:transparent;cursor:pointer');
+          'flex:0 0 auto;box-sizing:border-box;width:auto;min-width:0;' +
+          'max-width:none;margin:0;border:0;border-radius:0;' +
+          'padding:6px 14px;background:transparent;cursor:pointer;' +
+          'font-size:14px;line-height:1.2;font-weight:400;' +
+          'letter-spacing:normal;text-transform:none;text-align:center;' +
+          '-webkit-tap-highlight-color:transparent');
       btn.onclick = function() { apply(lang); };
       bar.appendChild(btn);
       return btn;
     }
     var btnEn = makeBtn('EN', 'en');
     var btnZh = makeBtn('中文', 'zh');
-    document.body.appendChild(bar);
+    wrap.appendChild(bar);
+    var form = document.getElementById('main-form');
+    if (form && form.firstChild) form.insertBefore(wrap, form.firstChild);
+    else if (form) form.appendChild(wrap);
+    else document.body.insertBefore(wrap, document.body.firstChild);
     function apply(lang) {
       for (var i = 0; i < entries.length; i++) {
         var e = entries[i];
