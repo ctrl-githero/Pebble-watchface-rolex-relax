@@ -29,12 +29,13 @@ Rolex makes watches for people who climb mountains and dive into oceans. Relax i
 ## Features / 功能
 
 - **Analog dial, Rolex Datejust style** — white dial, baton hands with a blue inlay, white center pin. / 劳力士 Datejust 风格指针表盘，白盘，黑色棒形指针带蓝色嵌条，白色中心轴。
-- **Broken crown logo (default) or complete crown** — the crown's right spike broke off and is floating away. Switch to the complete crown in settings if you prefer your royalty intact. / 破碎款皇冠（默认）或完整版皇冠——右尖断了、碎片飘在旁边，设置里可以换成完整版。
+- **Broken crown logo (default) or complete crown** — the crown's right spike broke off and is floating away. Switch to the complete logo in settings for a clean, real-Rolex look — no strikethrough, no RELAX underneath. / 破碎款皇冠（默认）或完整版皇冠——右尖断了、碎片飘在旁边，设置里可以换成完整版——干净的真劳力士样子，没有划线、下面也没有 RELAX。
 - **Date window at 3, weekday at 9** — English three-letter weekday, date in a framed window. / 3 点日期窗，9 点星期（英文三字母缩写）。
 - **Heart rate (BPM)** — shown on square screens; hidden on round screens, which have no heart-rate sensor. / 心率（BPM）只在方屏显示；圆屏没有心率传感器，所以不显示。
 - **4 color schemes** — Blue, Gold, Red, Green. One scheme recolors the crown, ROLEX, RELAX, slogan, hand inlay and second hand together. / 4 种配色——蓝、金、红、绿，一套配色同时改皇冠、ROLEX、RELAX、标语、指针嵌条和秒针。
 - **Custom slogan** — default "Life is a fucking movie". Type your own in settings; English or Chinese. Chinese slogans need the Pebble Chinese language pack installed on the watch. Don't want a slogan at all? Just type a single space in the slogan field and save — the slogan disappears. / 自定义标语——默认 "Life is a fucking movie"，设置里可以改自己的；英文或中文都行，中文需要手表装了中文语言包。不想要标语？在标语栏里打一个空格保存就行，标语就没了。
 - **Slogan show/hide, second-hand show/hide** — toggles in settings. / 标语显示/隐藏、秒针显示/隐藏，设置里开关。
+- **Settings language EN / 中文** — a dedicated EN | 中文 button at the top corner of the settings page; the whole page shows one language at a time. / 设置页右上角有专门的 EN | 中文按钮，整页只显示一种语言。
 - **Pebble Time 2 & Pebble Round 2 only** (emery + gabbro) since v1.1.0. Other Pebble models are no longer supported. / 自 v1.1.0 起**只支持 Pebble Time 2 和 Pebble Round 2**（emery + gabbro），其他表款不再支持。
 
 ---

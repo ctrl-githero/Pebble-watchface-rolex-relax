@@ -439,7 +439,9 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
   GRect bounds = layer_get_bounds(layer);
   int w = bounds.size.w, h = bounds.size.h;
   GPoint center = GPoint(w / 2, h / 2);
-  int R = (w < h ? w : h) / 2 - 4;
+  /* v1.2: round dial expands to screen edge (no black outer ring;
+   * PR2 already has a physical black bezel). Emery unchanged. */
+  int R = (w < h ? w : h) / 2 - (PBL_IF_ROUND_ELSE(1, 4));
   /* 方形屏框线圆角半径：v13 再改小到 10px（Time 2 上；其他方形屏
    * 按 R 等比缩放）。刻度矩形的圆角与表盘边线用同一个半径值，
    * 避免两弧各画各的。 */
@@ -465,18 +467,17 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
   }
 
   if (is_round) {
-    /* 狗牙圈：60 道放射刻纹，深浅交替（浅色用浅灰：白色在白底表盘上看不见） */
+    /* v1.2: no black outer ring. White dial fills to the screen edge;
+     * fluted ticks sit at the very edge, no black circles drawn.
+     * PR2's physical black bezel already frames the dial. */
+    graphics_context_set_fill_color(ctx, GColorWhite);
+    graphics_fill_circle(ctx, center, R);
     for (int i = 0; i < 60; i++) {
       int32_t a = deg_to_trig(i * 6);
       graphics_context_set_stroke_color(ctx,
           (i % 2 == 0) ? GColorLightGray : GColorDarkGray);
       graphics_draw_line(ctx, polar(center, a, R - 6), polar(center, a, R));
     }
-    graphics_context_set_stroke_color(ctx, GColorBlack);
-    graphics_draw_circle(ctx, center, R);
-    graphics_draw_circle(ctx, center, R - 7);
-
-    /* 白色表盘 */
     graphics_context_set_fill_color(ctx, GColorWhite);
     graphics_fill_circle(ctx, center, R - 7);
   } else {
@@ -607,14 +608,17 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
                      fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
 #endif
                      center.x, rolex_y, 80, 20, accent);
-  /* 手写划线：两道微斜的线划掉 ROLEX（参考图里的恶搞划线） */
-  graphics_context_set_stroke_color(ctx, GColorBlack);
-  graphics_draw_line(ctx, GPoint(center.x - 26, rolex_y - 1),
-                     GPoint(center.x + 26, rolex_y + 3));
-  graphics_draw_line(ctx, GPoint(center.x - 24, rolex_y + 3),
-                     GPoint(center.x + 24, rolex_y - 2));
-  draw_text_centered(ctx, "RELAX", s_relax_font,
-                     center.x, center.y - R * 20 / 100 - up + 12 + logo_dy, 70, 20, accent);
+  /* v1.2: complete logo mimics a real Rolex — no strikethrough,
+   * no RELAX underneath. Broken style keeps both (the joke). */
+  if (s_settings.logo_style != LOGO_STYLE_COMPLETE) {
+    graphics_context_set_stroke_color(ctx, GColorBlack);
+    graphics_draw_line(ctx, GPoint(center.x - 26, rolex_y - 1),
+                       GPoint(center.x + 26, rolex_y + 3));
+    graphics_draw_line(ctx, GPoint(center.x - 24, rolex_y + 3),
+                       GPoint(center.x + 24, rolex_y - 2));
+    draw_text_centered(ctx, "RELAX", s_relax_font,
+                       center.x, center.y - R * 20 / 100 - up + 12 + logo_dy, 70, 20, accent);
+  }
 
   /* 盘面标语，6 点上方（Caveat 手写体），v14 再下移 10px。
    * 居中已核实：v12 截图实测标语包围盒中心 x=100.5，屏幕中心 x=100，
